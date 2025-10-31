@@ -1,15 +1,33 @@
+<!-- Copyright 2000-2022 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
-<idea-plugin>
-    <id>com.github.sheeiva.zstdintellij</id>
-    <name>zstd-intellij</name>
-    <vendor>sheeiva</vendor>
 
+<idea-plugin url="https://github.com/sheeiva/zstd-intellij">
+    <!-- Unique id for this plugin. Must stay constant for the life of the plugin. -->
+    <id>com.compress.zstd</id>
+
+    <!-- Text to display as name on Settings | Plugin page -->
+    <name>Zstd File Compressor</name>
+
+    <!-- Text to display as company information on Settings | Plugin page -->
+    <vendor>Test Company</vendor>
+
+    <!-- Text to display as description on Settings | Plugin page -->
+    <description><![CDATA[
+        Adds support for compressing files using the Zstandard (Zstd) algorithm directly inside IntelliJ-based IDEs.
+        The plugin supports both JNI-based and external `zstd` compression and includes tests for reliability.<br>
+    ]]></description>
+
+    <!-- Product and plugin compatibility requirements -->
     <depends>com.intellij.modules.platform</depends>
 
-    <resource-bundle>messages.MyBundle</resource-bundle>
+    <actions>
+        <action
+                id="CompressFileAction"
+                class="com.compress.zstd.CompressFileAction"
+                text="Compress File (Zstd)"
+                description="Compress the currently opened file using Zstandard">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
 
-    <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.sheeiva.zstdintellij.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.sheeiva.zstdintellij.startup.MyProjectActivity" />
-    </extensions>
 </idea-plugin>
